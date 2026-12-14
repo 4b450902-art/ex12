@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- 1. 網頁標題 -->
+  <title>星光文創</title>
+  <!-- 9. 引入 Font Awesome 圖示庫 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    body {
+      font-family: "Microsoft JhengHei", "PingFang TC", sans-serif;
+      background-color: #f0f4f8;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      color: #2d3748;
+    }
+
+    header {
+      background: linear-gradient(135deg, #4a5568 0%, #1a202c 100%);
+      color: #ffffff;
+      text-align: center;
+      padding: 24px 15px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 30px;
+      letter-spacing: 3px;
+    }
+
+    header p {
+      margin: 8px 0 0;
+      font-size: 15px;
+      color: #cbd5e0;
+    }
+
+    main {
+      flex: 1;
+      padding: 35px 15px;
+    }
+
+    /* 3. 表格在視窗中居中對齊、框線設定 */
+    table {
+      margin: 0 auto;
+      border-collapse: collapse;
+      width: 90%;
+      max-width: 850px;
+      background-color: #ffffff;
+      border: 2px solid #2b6cb0;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    }
+
+    caption {
+      font-size: 24px;
+      font-weight: bold;
+      margin-bottom: 16px;
+      color: #2b6cb0;
+      letter-spacing: 1px;
+    }
+
+    th, td {
+      border: 1px solid #cbd5e0;
+      padding: 14px 12px;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    /* 3. 表格標題列：不同底色、文字居中 */
+    thead th {
+      background-color: #2b6cb0;
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: bold;
+      text-align: center;
+      letter-spacing: 1px;
+    }
+
+    tbody tr:nth-child(even):not(.total-row) {
+      background-color: #f7fafc;
+    }
+
+    /* 5. 所有圖片相同大小，直角正方形 (無圓角) */
+    .product-img {
+      width: 110px;
+      height: 110px;
+      object-fit: cover;
+      border-radius: 0;
+      border: 1px solid #a0aec0;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .product-name {
+      font-size: 17px;
+      font-weight: bold;
+      color: #1a202c;
+    }
+
+    /* 6. 數量為數字輸入微調方塊，0 ~ 999 */
+    input[type="number"] {
+      width: 75px;
+      padding: 8px;
+      font-size: 17px;
+      font-weight: bold;
+      text-align: center;
+      border: 2px solid #90cdf4;
+      border-radius: 4px;
+      outline: none;
+    }
+
+    input[type="number"]:focus {
+      border-color: #2b6cb0;
+    }
+
+    /* 2. 小計下方有合計 */
+    .total-row {
+      background-color: #ebf8ff;
+      font-weight: bold;
+      font-size: 20px;
+    }
+
+    .total-price {
+      color: #e53e3e;
+      font-size: 24px;
+    }
+
+    /* 8. [存檔送出] 按鈕：字大大大一點，有漂亮的底色 */
+    .btn-container {
+      text-align: center;
+      margin-top: 32px;
+    }
+
+    .submit-btn {
+      background: linear-gradient(135deg, #ff7e5f 0%, #feb47b 100%);
+      color: #ffffff;
+      border: none;
+      padding: 18px 55px;
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: 4px;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 6px 15px rgba(255, 126, 95, 0.45);
+      transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(255, 126, 95, 0.6);
+      filter: brightness(1.05);
+    }
+
+    .submit-btn:active {
+      transform: translateY(1px);
+    }
+
+    /* 10. 頁尾不同底色，自己的學號姓名 */
+    footer {
+      background-color: #1a202c;
+      color: #e2e8f0;
+      text-align: center;
+      padding: 18px 10px;
+      font-size: 16px;
+      letter-spacing: 1px;
+      margin-top: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 9. 於網頁其他地方插入美美的圖示 -->
+  <header>
+    <h1> 星光水果</h1>
+    
+  </header>
+
+  <main>
+    <form onsubmit="return confirmOrder();">
+      <table>
+        <caption><i class="fa-solid fa-bag-shopping" style="color: #ed8936;"></i> 精選水果商品訂購單</caption>
+        
+        <!-- 3. 標題列 (不同底色、文字居中) -->
+        <thead>
+          <tr>
+            <th>品名</th>
+            <th>圖片</th>
+            <th>單價</th>
+            <th>數量</th>
+            <th>小計</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <!-- 商品 1：單價 100 -->
+          <tr>
+            <td class="product-name">西瓜</td>
+            <td><img  src="pic1.jpg" alt="西瓜" height=150px width=200px></td>
+            <td><span id="p1">100</span> 元</td>
+            <td><input id="q1" name="q1" type="number" min="0" max="999" value="0" oninput="calc();"></td>
+            <td><span id="s1">0</span> 元</td>
+          </tr>
+
+          <!-- 商品 2：單價 150 -->
+          <tr>
+            <td class="product-name">水蜜桃</td>
+            <td><img  src="pic2.png" alt="水蜜桃" height=150px width=150px></td>
+            <td><span id="p2">150</span> 元</td>
+            <td><input id="q2" name="q2" type="number" min="0" max="999" value="0" oninput="calc();"></td>
+            <td><span id="s2">0</span> 元</td>
+          </tr>
+
+          <!-- 商品 3：單價 200 -->
+          <tr>
+            <td class="product-name">奇異果</td>
+            <td><img src="pic3.png" alt="奇異果" height=150px width=200px></td>
+            <td><span id="p3">200</span> 元</td>
+            <td><input id="q3" name="q3" type="number" min="0" max="999" value="0" oninput="calc();"></td>
+            <td><span id="s3">0</span> 元</td>
+          </tr>
+
+          <!-- 2. 小計下方有合計 -->
+          <tr class="total-row">
+            <td colspan="4" style="text-align: right; padding-right: 25px;">
+              <i class="fa-solid fa-coins" style="color: #ecc94b;"></i> 訂單總計金額：
+            </td>
+            <td class="total-price"><span id="total">0</span> 元</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 8. [存檔送出] 按鈕，字大大大一點，有漂亮的底色 -->
+      <div class="btn-container">
+        <button type="submit" class="submit-btn">
+          <i class="fa-solid fa-paper-plane"></i> 存檔送出
+        </button>
+      </div>
+    </form>
+  </main>
+
+  <!-- 10. 頁尾不同底色，自己的學號姓名 -->
+  <footer>
+    <i class="fa-solid fa-id-card" style="color: #63b3ed;"></i> 學號：4B450902 ｜ 姓名：徐英軒 ｜電商二甲｜ <i class="fa-solid fa-star" style="color: #f6e05e;"></i> 星光水果店
+  </footer>
+
+  <!-- 7. 當數量變動時，其對應之小計及合計會自動更新 -->
+  <script>
+    function calc() {
+      let price1 = Number(document.getElementById("p1").innerText);
+      let price2 = Number(document.getElementById("p2").innerText);
+      let price3 = Number(document.getElementById("p3").innerText);
+
+      let quantity1 = validateQty(document.getElementById("q1"));
+      let quantity2 = validateQty(document.getElementById("q2"));
+      let quantity3 = validateQty(document.getElementById("q3"));
+
+      let subtotal1 = price1 * quantity1;
+      let subtotal2 = price2 * quantity2;
+      let subtotal3 = price3 * quantity3;
+
+      let total = subtotal1 + subtotal2 + subtotal3;
+
+      document.getElementById("s1").innerText = subtotal1;
+      document.getElementById("s2").innerText = subtotal2;
+      document.getElementById("s3").innerText = subtotal3;
+      document.getElementById("total").innerText = total;
+    }
+
+    // 確保輸入值維持在 0 ~ 999 之間
+    function validateQty(inputEl) {
+      let val = Number(inputEl.value);
+      if (val < 0 || isNaN(val)) {
+        val = 0;
+        inputEl.value = 0;
+      } else if (val > 999) {
+        val = 999;
+        inputEl.value = 999;
+      }
+      return val;
+    }
+
+    function confirmOrder() {
+      let total = document.getElementById("total").innerText;
+      if (total === "0") {
+        alert("請至少選購一項商品（數量大於 0）再送出喔！");
+        return false;
+      }
+      alert("訂單已成功存檔送出！本次消費總金額為：" + total + " 元");
+      return true;
+    }
+  </script>
+
+</body>
+</html>
